@@ -1,0 +1,76 @@
+-- Lumber Tycoon 2 Kron Hub Inspired Script
+-- Red and Black GUI Theme
+
+local player = game.Players.LocalPlayer
+local mouse = player:GetMouse()
+
+-- Create GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player.PlayerGui
+screenGui.Name = "KronHub_LumberTycoon2"
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Parent = screenGui
+mainFrame.BackgroundColor3 = Color3.new(0.1, 0.1, 0.1)
+mainFrame.BorderColor3 = Color3.new(0.8, 0, 0)
+mainFrame.BorderSizePixel = 2
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -150)
+mainFrame.Size = UDim2.new(0, 400, 0, 300)
+mainFrame.Active = true
+mainFrame.Draggable = true
+
+-- Title Bar
+local titleBar = Instance.new("Frame")
+titleBar.Parent = mainFrame
+titleBar.BackgroundColor3 = Color3.new(0.8, 0, 0)
+titleBar.BorderSizePixel = 0
+titleBar.Size = UDim2.new(1, 0, 0, 30)
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Parent = titleBar
+titleLabel.BackgroundTransparency = 1
+titleLabel.BorderSizePixel = 0
+titleLabel.Position = UDim2.new(0, 10, 0, 0)
+titleLabel.Size = UDim2.new(1, -20, 1, 0)
+titleLabel.Font = Enum.Font.SourceSansBold
+titleLabel.Text = "Kron Hub - Lumber Tycoon 2"
+titleLabel.TextColor3 = Color3.new(1, 1, 1)
+titleLabel.TextSize = 16
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Close Button
+local closeButton = Instance.new("TextButton")
+closeButton.Parent = titleBar
+closeButton.BackgroundTransparency = 1
+closeButton.BorderSizePixel = 0
+closeButton.Position = UDim2.new(1, -30, 0, 0)
+closeButton.Size = UDim2.new(0, 30, 1, 0)
+closeButton.Font = Enum.Font.SourceSansBold
+closeButton.Text = "X"
+closeButton.TextColor3 = Color3.new(1, 1, 1)
+closeButton.TextSize = 18
+
+closeButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+
+-- Tab Buttons
+local tabButtons = {}
+local tabs = {"Main", "Wood", "Money", "Teleport", "Misc"}
+
+for i, tabName in ipairs(tabs) do
+    local tabButton = Instance.new("TextButton")
+    tabButton.Parent = mainFrame
+    tabButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+    tabButton.BorderColor3 = Color3.new(0.8, 0, 0)
+    tabButton.BorderSizePixel = 1
+    tabButton.Position = UDim2.new(0, 10 + (i-1)*78, 0, 40)
+    tabButton.Size = UDim2.new(0, 75, 0, 25)
+    tabButton.Font = Enum.Font.SourceSans
+    tabButton.Text = tabName
+    tabButton.TextColor3 = Color3.new(1, 1, 1)
+    tabButton.TextSize = 14
+    
+    tabButtons[i] = tabButton
+end
